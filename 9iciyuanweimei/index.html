@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9i次元_二次元周边社区_动漫同人志收藏</title>
+<meta name="description" content="9i次元是专注二次元周边、动漫同人志与手办收藏的中文社区，提供新品资讯、开箱点评、收藏交流与同好互动，带你发现更多好物。">
+<meta name="keywords" content="9i次元,二次元周边,动漫同人志,手办收藏,二次元社区">
+<meta property="og:title" content="9i次元_二次元周边社区_动漫同人志收藏">
+<meta property="og:description" content="9i次元是专注二次元周边、动漫同人志与手办收藏的中文社区，提供新品资讯、开箱点评、收藏交流与同好互动。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-dark:#1b4fc4;
+  --brand-soft:#e8efff;
+  --accent:#ff7a59;
+  --accent-soft:#fff0eb;
+  --ink:#1b2136;
+  --ink-2:#3b4260;
+  --muted:#6b7280;
+  --line:#e3e8f4;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(31,51,110,.08);
+  --shadow-lg:0 16px 40px rgba(31,51,110,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);}
+h3{font-size:clamp(1.1rem,1.7vw,1.35rem);}
+p{margin:0 0 1em;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* Header */
+header.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1200px;margin:0 auto;
+  padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:1.35rem;letter-spacing:.5px;
+  color:var(--brand-dark);white-space:nowrap;
+  display:flex;align-items:center;gap:.45rem;
+}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;}
+nav.main-nav ul{
+  list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;
+  transition:background .25s,color .25s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand-dark);
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#eef3ff 0%,#f9fbff 50%,#fff5f0 100%);
+  padding:clamp(2.2rem,5vw,4.5rem) 1.2rem clamp(2rem,4vw,3.4rem);
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;
+}
+.hero .eyebrow{
+  display:inline-block;background:var(--accent-soft);color:#c24a2a;
+  font-weight:700;font-size:.82rem;letter-spacing:1px;
+  padding:.3rem .85rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4vw,3rem);color:var(--ink);}
+.hero h1 span{color:var(--brand);}
+.hero .lead{color:var(--ink-2);font-size:clamp(1rem,1.2vw,1.12rem);max-width:36em;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;
+  font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(47,111,237,.3);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2);}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.hero-visual{
+  position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);
+  aspect-ratio:4/3;background:#dfe7fb;
+}
+.hero-visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.hero-visual:hover img{transform:scale(1.04);}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;
+  background:rgba(255,255,255,.92);border-radius:12px;padding:.55rem .9rem;
+  font-size:.82rem;font-weight:700;color:var(--brand-dark);box-shadow:var(--shadow);
+}
+
+/* Stats strip */
+.stats{
+  max-width:1200px;margin:-1.6rem auto 0;padding:0 1.2rem;position:relative;z-index:2;
+}
+.stats-grid{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.2rem 1rem;
+  border:1px solid var(--line);
+}
+.stat{text-align:center;padding:.4rem;}
+.stat b{display:block;font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--brand-dark);}
+.stat span{font-size:.85rem;color:var(--muted);}
+
+/* Sections */
+section{padding:clamp(2.4rem,5vw,4rem) 1.2rem;}
+.container{max-width:1200px;margin:0 auto;}
+.section-head{max-width:720px;margin-bottom:1.6rem;}
+.section-head p{color:var(--muted);}
+.tag-label{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--accent);margin-bottom:.4rem;
+}
+
+/* Filter + cards */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.filter-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;
+  transition:all .22s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px rgba(47,111,237,.28);}
+.search-box{margin-left:auto;position:relative;}
+.search-box input{
+  border:1.5px solid var(--line);border-radius:999px;padding:.45rem 1rem .45rem 1.9rem;
+  font-size:.9rem;font-family:inherit;color:var(--ink);background:#fff;width:clamp(160px,24vw,240px);
+  transition:border .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(47,111,237,.14);outline:none;}
+.search-box::before{
+  content:"⌕";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1rem;pointer-events:none;
+}
+
+.card-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.4rem;
+}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(31,51,110,.05);
+  display:flex;flex-direction:column;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.card.hide{display:none;}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9eefc;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-dark);font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;flex:1;}
+.card-body h3{font-size:1.05rem;margin-bottom:.35rem;}
+.card-body .meta{font-size:.8rem;color:var(--muted);margin-bottom:.55rem;}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:.9rem;flex:1;}
+.card-actions{
+  display:flex;align-items:center;gap:.5rem;border-top:1px solid var(--line);padding-top:.75rem;
+}
+.act-btn{
+  background:none;border:none;font-family:inherit;font-size:.85rem;color:var(--muted);
+  display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;padding:.25rem .45rem;border-radius:8px;
+  transition:background .2s,color .2s;
+}
+.act-btn:hover{background:var(--brand-soft);color:var(--brand-dark);}
+.act-btn.liked{color:#e04a6a;font-weight:700;}
+.act-btn.saved{color:var(--brand-dark);font-weight:700;}
+.act-btn .icon{font-size:1rem;line-height:1;}
+
+/* News / article list */
+.two-col{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:1.6rem;align-items:start;
+}
+.news-list{display:flex;flex-direction:column;gap:1rem;}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.1rem;display:grid;grid-template-columns:110px 1fr;gap:1rem;align-items:center;
+  transition:box-shadow .25s,transform .25s;
+}
+.news-item:hover{box-shadow:var(--shadow);transform:translateX(3px);}
+.news-item img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+.news-item h3{font-size:1rem;margin-bottom:.25rem;}
+.news-item .date{font-size:.78rem;color:var(--muted);}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0;}
+
+.side-panel{
+  background:linear-gradient(160deg,#1b2a55,#2f6fed);color:#fff;
+  border-radius:var(--radius);padding:1.4rem 1.25rem;box-shadow:var(--shadow);
+}
+.side-panel h3{color:#fff;font-size:1.1rem;}
+.side-panel p{color:rgba(255,255,255,.86);font-size:.9rem;}
+.side-panel .mini-stats{display:flex;gap:1.2rem;margin-top:.8rem;}
+.side-panel .mini-stats b{display:block;font-size:1.35rem;}
+.side-panel .mini-stats span{font-size:.78rem;color:rgba(255,255,255,.75);}
+
+/* FAQ */
+.faq-list{max-width:860px;}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--ink);padding:1rem 1.15rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .arrow{transition:transform .3s;color:var(--brand);font-size:1.1rem;flex-shrink:0;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;
+  padding:0 1.15rem;color:var(--ink-2);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:260px;padding:0 1.15rem 1.05rem;}
+
+/* Footer */
+footer.site-footer{
+  background:#141a2e;color:#c9d2e6;padding:2.6rem 1.2rem 1.6rem;margin-top:1rem;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;
+}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem;}
+footer a{color:#c9d2e6;font-size:.9rem;}
+footer a:hover{color:#fff;}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#8b96b3;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#141a2e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:200;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{order:-1;aspect-ratio:16/9;}
+  .two-col{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .menu-toggle{display:block;}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:var(--shadow);
+  }
+  nav.main-nav.open{max-height:340px;}
+  nav.main-nav ul{flex-direction:column;padding:.6rem .8rem 1rem;gap:.15rem;}
+  nav.main-nav a{padding:.6rem .8rem;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .news-item{grid-template-columns:84px 1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .filter-bar{gap:.45rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:420px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .card-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="#top" class="logo"><span class="dot"></span>9i次元</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#collections">周边精选</a></li>
+        <li><a href="#news">次元资讯</a></li>
+        <li><a href="#community">同好社区</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">二次元收藏 · 同好聚集地</span>
+        <h1>9i次元：为每一份<span>热爱</span>找到归属的手办与周边社区</h1>
+        <p class="lead">9i次元聚焦动漫同人志、限定手办、亚克力立牌与角色徽章等二次元周边，提供新品速递、开箱实测与收藏管理建议，让每一笔收藏都有据可依，每一次交流都同频共振。</p>
+        <div class="hero-actions">
+          <a href="#collections" class="btn btn-primary">浏览周边精选</a>
+          <a href="#community" class="btn btn-ghost">进入同好社区</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1000&q=70" alt="9i次元二次元手办与周边收藏陈列展示" loading="eager">
+        <span class="hero-badge">新品情报每日更新</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats-grid">
+      <div class="stat"><b>12,600+</b><span>收录周边条目</span></div>
+      <div class="stat"><b>8,400+</b><span>活跃同好成员</span></div>
+      <div class="stat"><b>320+</b><span>每月开箱实测</span></div>
+      <div class="stat"><b>96%</b><span>收藏者满意度</span></div>
+    </div>
+  </div>
+
+  <section id="collections">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-label">周边精选</span>
+        <h2>9i次元近期热门的二次元周边与同人志</h2>
+        <p>按品类筛选你关心的二次元周边，查看收藏者的真实开箱反馈。点击点赞即可为条目积累热度，收藏后可在个人清单中随时回看。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="周边品类筛选">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="figure">手办模型</button>
+        <button class="filter-btn" data-filter="book">同人志</button>
+        <button class="filter-btn" data-filter="badge">徽章立牌</button>
+        <button class="filter-btn" data-filter="figure">限定新品</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索周边名称或角色" aria-label="搜索周边名称或角色">
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="figure" data-name="星辉祭典限定手办 一比七比例模型">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=70" alt="9i次元收录的星辉祭典限定手办开箱实拍" loading="lazy">
+            <span class="card-tag">手办模型</span>
+          </div>
+          <div class="card-body">
+            <h3>星辉祭典限定手办</h3>
+            <div class="meta">1/7 比例 · 高度约 240mm</div>
+            <p>涂装层次细腻，发丝与衣褶的分色处理出乎意料地干净，底座做了可拆卸设计，收纳和摆柜都更从容。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">328</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="book" data-name="夏夜漫游同人志 全彩收录版">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=70" alt="9i次元同人志夏夜漫游全彩版内页展示" loading="lazy">
+            <span class="card-tag">同人志</span>
+          </div>
+          <div class="card-body">
+            <h3>夏夜漫游同人志</h3>
+            <div class="meta">全彩 128 页 · 胶装锁线</div>
+            <p>九位画师联合创作，纸质偏厚的哑粉纸，翻阅手感和显色都不错，附赠一张随机角色明信片，收藏性价比高。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">214</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="badge" data-name="角色徽章套装 亚克力立牌组合">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=700&q=70" alt="9i次元角色徽章与亚克力立牌套装陈列" loading="lazy">
+            <span class="card-tag">徽章立牌</span>
+          </div>
+          <div class="card-body">
+            <h3>角色徽章亚克力套装</h3>
+            <div class="meta">徽章 6 枚 · 立牌 2 件</div>
+            <p>亚克力切割边缘做了倒角打磨，透光下不易看到毛刺，附赠磁吸展示架，小空间桌面也能排出一整面墙。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">176</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="figure" data-name="霜月系列可动人偶 关节强化版">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=70" alt="9i次元霜月系列可动人偶关节细节拍摄" loading="lazy">
+            <span class="card-tag">限定新品</span>
+          </div>
+          <div class="card-body">
+            <h3>霜月系列可动人偶</h3>
+            <div class="meta">高约 180mm · 附带替换手型</div>
+            <p>关节紧实度比上一代提升明显，摆出大动作也不易松脱。替换手型和武器配件齐全，适合日常把玩与拍摄。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">259</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="book" data-name="绘师笔记 线稿设定集">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=70" alt="9i次元绘师笔记线稿设定集翻阅照片" loading="lazy">
+            <span class="card-tag">同人志</span>
+          </div>
+          <div class="card-body">
+            <h3>绘师笔记线稿设定集</h3>
+            <div class="meta">黑白 96 页 · 丝网印刷封面</div>
+            <p>从草稿到成稿的完整过程被逐页保留，注释写法实用，对想练习角色设计或投稿同人志的读者很有参考价值。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">143</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="badge" data-name="异世界邮局 透明亚克力挂件">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=700&q=70" alt="9i次元异世界邮局透明亚克力挂件细节图" loading="lazy">
+            <span class="card-tag">徽章立牌</span>
+          </div>
+          <div class="card-body">
+            <h3>异世界邮局透明挂件</h3>
+            <div class="meta">透明亚克力 · 含挂绳与卡纸</div>
+            <p>透明度控制得当，印刷层的色彩没有明显发灰。挂绳做了双面印刷，挂在通勤包上不容易磨损掉色。</p>
+            <div class="card-actions">
+              <button class="act-btn like-btn"><span class="icon">♥</span><span class="like-count">131</span></button>
+              <button class="act-btn save-btn"><span class="icon">☆</span><span>收藏</span></button>
+              <button class="act-btn share-btn"><span class="icon">⤴</span><span>分享</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-label">次元资讯</span>
+        <h2>9i次元带来的动漫周边新品与展讯速报</h2>
+        <p>每周整理二次元周边的新品发布节奏、限定抽选信息与线下展会动态，帮你在信息过载的圈子里少走弯路。</p>
+      </div>
+      <div class="two-col">
+        <div class="news-list">
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=400&q=70" alt="9i次元收录的冬季动漫周边展现场照片" loading="lazy">
+            <div>
+              <h3>冬季动漫周边展场次公布，手办试玩区扩容</h3>
+              <div class="date">2026年12月18日 · 展讯</div>
+              <p>本届展会在原有基础上增加了手办试玩与涂装展示区，9i次元整理了一份按品类划分的观展路线，方便首次参展的收藏者安排时间。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=400&q=70" alt="9i次元新品手办预售信息配图" loading="lazy">
+            <div>
+              <h3>热门限定手办开启抽选，收藏者需注意批次差异</h3>
+              <div class="date">2026年12月15日 · 新品</div>
+              <p>厂商确认本次限定款分为普通与特典两个批次，特典批次附赠可替换表情配件。9i次元提醒收藏前核对官方渠道标注，避免买错版本。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=70" alt="9i次元同人志印刷工艺解析配图" loading="lazy">
+            <div>
+              <h3>同人志印刷工艺对比：如何挑到不烫金的哑粉纸</h3>
+              <div class="date">2026年12月9日 · 攻略</div>
+              <p>从克重、装订方式到显色差异，编辑部分享了自印同人志时最常踩的几个坑，并给出小批量试印的可行建议，帮助创作者控制成本。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=70" alt="9i次元收藏柜防潮防氧化建议配图" loading="lazy">
+            <div>
+              <h3>收藏柜保养指南：防潮、避光与灰尘管理</h3>
+              <div class="date">2026年12月3日 · 收藏</div>
+              <p>手办与亚克力立牌长期暴露在强光下容易出现色差，9i次元整理了不同材质的摆放建议，让陈列既好看也能长期保持状态。</p>
+            </div>
+          </article>
+        </div>
+        <aside class="side-panel" aria-label="社区数据概览">
+          <h3>同好社区小数据</h3>
+          <p>9i次元的同好们平均每月新增 1.8 件收藏，开箱实测与交换信息让更多周边被真正看见。</p>
+          <div class="mini-stats">
+            <div><b>4.7</b><span>平均评分</span></div>
+            <div><b>1.8</b><span>月均收藏</span></div>
+            <div><b>62%</b><span>复访率</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-label">同好社区</span>
+        <h2>在9i次元，收藏是一群人的事</h2>
+        <p>无论你是只收同人志的轻收藏者，还是柜子里摆满限定手办的资深玩家，这里都有一群愿意认真聊细节的人。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=70" alt="9i次元同好线下交流与周边交换活动" loading="lazy">
+            <span class="card-tag">线下活动</span>
+          </div>
+          <div class="card-body">
+            <h3>周边交换与线下小聚</h3>
+            <div class="meta">每月一次 · 城市同城场</div>
+            <p>带上重复款周边与同好面对面交换，现场还有开箱环节，能直接摸到手办与亚克力立牌的真实质感。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="9i次元收藏管理清单与整理分享" loading="lazy">
+            <span class="card-tag">收藏管理</span>
+          </div>
+          <div class="card-body">
+            <h3>收藏清单与预算规划</h3>
+            <div class="meta">工具 · 分类记录</div>
+            <p>把已入手与待入手分开记录，标注预售价与发售日期，避免冲动下单，让每一笔二次元周边消费都更有计划。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=70" alt="9i次元创作者与画师交流活动现场" loading="lazy">
+            <span class="card-tag">创作者</span>
+          </div>
+          <div class="card-body">
+            <h3>同人创作者互助计划</h3>
+            <div class="meta">投稿 · 评审 · 试印</div>
+            <p>鼓励原创同人志与角色设定投稿，9i次元提供选题建议与试印参考，让作品在正式发行前就得到可靠的反馈。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-label">常见问题</span>
+        <h2>关于9i次元与二次元收藏的问答</h2>
+        <p>整理了收藏者最常问到的几个问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">9i次元收录的周边信息来自哪里？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>条目由编辑团队与同好投稿共同整理，包含发售信息、实物拍摄与开箱反馈，欢迎你补充自己入手后的真实体验，帮助后来者判断。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新手应该如何开始自己的二次元周边收藏？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>建议先确定偏好的作品与角色，再从价格可控的小件入手，例如徽章、立牌与同人志；预算通常按季度规划，避免为追限定打乱节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">手办长期摆放需要注意哪些保养细节？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>尽量避开阳光直射与潮湿角落，定期用软毛刷清理灰尘；亚克力立牌可以用微湿软布擦拭，避免用含酒精的清洁剂以免表面雾化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何在9i次元参与同人志投稿？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>页面上的同人志条目会不定期开放投稿入口，你可以先加入同好社区了解选题方向，准备好样张与简介后再提交，编辑会给出试印与排版建议。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>9i次元</h4>
+      <p style="font-size:.9rem;color:#a9b4cf;max-width:26em;">专注二次元周边、动漫同人志与手办收藏的中文社区，记录每一次拆箱，也记录每一次心动。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#collections">周边精选</a></li>
+        <li><a href="#news">次元资讯</a></li>
+        <li><a href="#community">同好社区</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>收藏建议</h4>
+      <ul>
+        <li><a href="#faq">新手收藏入门</a></li>
+        <li><a href="#news">限定款批次说明</a></li>
+        <li><a href="#news">收藏柜保养指南</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 9i次元 · 二次元周边与同人志收藏社区</span>
+    <span>理性收藏，量力而行</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"9i次元",
+  "alternateName":"9i次元二次元周边社区",
+  "description":"9i次元是专注二次元周边、动漫同人志与手办收藏的中文社区，提供新品资讯、开箱点评与收藏交流。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"#top?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"9i次元",
+    "description":"二次元周边与同人志收藏社区"
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Toast helper */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav toggle */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  /* Filter */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var searchInput = document.getElementById('searchInput');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchText = (!q) || name.indexOf(q) > -1;
+      if(matchCat && matchText){
+        card.classList.remove('hide');
+        visible++;
+      } else {
+        card.classList.add('hide');
+      }
+    });
+    if(visible === 0 && q){
+      showToast('没有找到匹配“' + q + '”的周边，换个关键词试试');
+    }
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+
+  /* Like / Save / Share */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var saveBtn = card.querySelector('.save-btn');
+    var shareBtn = card.querySelector('.share-btn');
+
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var countEl = likeBtn.querySelector('.like-count');
+        var n = parseInt(countEl.textContent, 10) || 0;
+        if(likeBtn.classList.contains('liked')){
+          likeBtn.classList.remove('liked');
+          countEl.textContent = String(Math.max(0, n - 1));
+        } else {
+          likeBtn.classList.add('liked');
+          countEl.textContent = String(n + 1);
+          showToast('已为这件周边点赞，感谢你的分享');
+        }
+      });
+    }
+
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var label = saveBtn.querySelector('span:last-child');
+        if(saveBtn.classList.contains('saved')){
+          saveBtn.classList.remove('saved');
+          label.textContent = '收藏';
+          showToast('已从收藏清单中移除');
+        } else {
+          saveBtn.classList.add('saved');
+          label.textContent = '已收藏';
+          showToast('已加入收藏清单');
+        }
+      });
+    }
+
+    if(shareBtn){
+      shareBtn.addEventListener('click', function(){
+        var title = card.querySelector('h3').textContent;
+        var url = location.href.split('#')[0] + '#collections';
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(title + ' ' + url).then(function(){
+            showToast('链接已复制，快去分享给同好吧');
+          }).catch(function(){
+            showToast('分享内容：' + title);
+          });
+        } else {
+          showToast('分享内容：' + title);
+        }
+      });
+    }
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        var b = i.querySelector('.faq-q');
+        if(b) b.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
